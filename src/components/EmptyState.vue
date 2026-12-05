@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { invoke } from "@tauri-apps/api/core";
 import type { RecentRepository } from "../lib/types";
 
 defineProps<{
@@ -13,6 +14,11 @@ const emit = defineEmits<{
   openRecent: [string];
   retryGit: [];
 }>();
+
+async function openBadcompany(event: MouseEvent): Promise<void> {
+  event.preventDefault();
+  await invoke("open_external_url", { url: "https://badcompany.dev" });
+}
 </script>
 
 <template>
@@ -48,6 +54,10 @@ const emit = defineEmits<{
           <span class="path">{{ item.path }}</span>
         </button>
       </div>
+      <p class="credit">
+        by
+        <a href="https://badcompany.dev" @click="openBadcompany">badcompany</a>
+      </p>
     </div>
   </div>
 </template>
@@ -152,5 +162,21 @@ p {
 .path {
   color: var(--text-muted);
   font-size: 12px;
+}
+
+.credit {
+  margin: 28px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.credit a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.credit a:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 </style>

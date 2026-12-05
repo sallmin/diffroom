@@ -27,6 +27,7 @@ pub fn run() {
             commands::update_settings_cmd,
             commands::close_repository,
             commands::probe_git,
+            commands::open_external_url,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Diffroom");
