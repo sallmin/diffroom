@@ -55,7 +55,7 @@ const changePosition = computed(() => {
 const emptyTitle = computed(() => {
   if (gitUnavailable.value) return "Git unavailable";
   if (!repository.value) return "Review local changes";
-  if (isClean.value) return "Working tree clean";
+  if (isClean.value) return "Nothing to compare";
   return "No matching files";
 });
 
@@ -70,7 +70,7 @@ const emptyBody = computed(() => {
     return "Open a Git work tree to inspect staged, unstaged, and untracked files side by side.";
   }
   if (isClean.value) {
-    return "There are no local changes to review in this repository.";
+    return "This repository is open, but there are no staged, unstaged, or untracked changes.";
   }
   return "No files matched the current change list.";
 });
@@ -210,6 +210,7 @@ async function onAppearance(next: Appearance): Promise<void> {
         :body="emptyBody"
         :recent="settings?.recentRepositories ?? []"
         :show-retry-git="gitUnavailable"
+        :repository-open="!!repository"
         @open="chooseRepository()"
         @open-recent="openPath($event)"
         @retry-git="bootstrap()"

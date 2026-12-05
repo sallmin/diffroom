@@ -7,6 +7,7 @@ defineProps<{
   body: string;
   recent: RecentRepository[];
   showRetryGit?: boolean;
+  repositoryOpen?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -30,7 +31,7 @@ async function openBadcompany(event: MouseEvent): Promise<void> {
       <p>{{ body }}</p>
       <div class="actions">
         <button type="button" class="primary" @click="emit('open')">
-          Open Repository…
+          {{ repositoryOpen ? "Open Another Repository…" : "Open Repository…" }}
         </button>
         <button
           v-if="showRetryGit"
@@ -41,7 +42,7 @@ async function openBadcompany(event: MouseEvent): Promise<void> {
           Retry Git
         </button>
       </div>
-      <div v-if="recent.length" class="recent">
+      <div v-if="!repositoryOpen && recent.length" class="recent">
         <h3>Recent</h3>
         <button
           v-for="item in recent"
